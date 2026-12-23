@@ -8,3 +8,17 @@
 @media(max-width:460px){.module-grid,.lab-grid{grid-template-columns:1fr}.module-card{min-height:0}.module-card p{font-size:.9rem}.module-card .meta{font-size:.8rem}.module-card h3{font-size:1.08rem}.hero-copy h1{font-size:2.2rem}.lesson-aside,.stakeholder-grid{grid-template-columns:1fr}.stat-icon{width:31px;height:31px}.stat b{font-size:1.1rem}.stat small{font-size:.73rem}.top-actions>.search-button{display:none}.topbar .crumb strong{max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-copy{padding:24px}.diagram-grid{grid-template-columns:1fr 1fr}.case-metrics b{font-size:1.2rem}.exercise-actions .button{width:100%}.field-grid{gap:14px}.button{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{.sidebar,.topbar,.page-footer,.button,.lesson-aside,.toast,.skip-link{display:none!important}.shell{margin:0}.main{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.module-grid{grid-template-columns:1fr 1fr}body{background:#fff;color:#111;font-size:12pt}.lesson-layout{display:block}textarea{min-height:100px}.hero-art{display:none}.hero{display:block}}
+.lesson-code { margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+.code-language { display: block; padding: 8px 15px; border-bottom: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
+.lesson-code pre { margin: 0; padding: 16px; overflow-x: auto; font-size: .83rem; line-height: 1.7; color: var(--ink); text-align: left; }
+.lesson-code code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.lesson-table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 10px; }
+.lesson-table { width: 100%; border-collapse: collapse; text-align: start; font-size: .9rem; line-height: 1.6; }
+.lesson-table th, .lesson-table td { text-align: start; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); min-width: 115px; }
+.lesson-table th { background: var(--surface-2); font-weight: 650; }
+.lesson-table tr:last-child td { border-bottom: 0; }
+.practice-answer { margin: 22px 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.practice-answer summary { cursor: pointer; font-weight: 650; color: var(--teal); }
+.practice-answer p { margin: 14px 0 0; line-height: 1.85; }
+.practice-answer p.support-note { color: var(--muted); font-size: .85rem; }
+.value-form h3 { margin: 18px 0 12px; font-size: 1.05rem; }

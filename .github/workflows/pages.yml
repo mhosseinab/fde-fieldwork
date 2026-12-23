@@ -33,7 +33,7 @@ jobs:
             node --check "$file"
           done
       - name: Test learning state and bilingual content
-        run: node --test tests/state.test.cjs
+        run: node --test tests/*.test.cjs
       - name: Test Python reference exercise
         working-directory: practice-kit
         run: python3 -m unittest -v

@@ -38,7 +38,7 @@
   function validate(raw, context) {
     requireValue(isMap(raw) && raw.version === 1);
     const s = defaults(), lessonMap = Object.fromEntries(context.lessons.map(l => [l.id,l]));
-    const extras = context.extras, labIds = ['integration','retrieval','evaluation','economics'];
+    const extras = context.extras, labIds = ['integration','retrieval','evaluation','economics','value'];
     const stringMaps = ['practice'];
     for (const k of stringMaps) for (const [id,v] of Object.entries(map(raw,k))) {
       if (!lessonMap[id]) continue;
@@ -83,7 +83,7 @@
     }
     const enums={key:['none','event_id','timestamp'],account:['northstar','bluebird'],team:['support','billing'],version:['baseline','guarded']};
     const bools=['transaction','versionGuard','retry','failure','ran','touched'];
-    const numbers=['topK','cutoff','daily','input','output','inputPrice','outputPrice','cachedPrice','cache','budget','retrievalMs','modelMs','integrationMs'];
+    const numbers=['topK','cutoff','daily','input','output','inputPrice','outputPrice','cachedPrice','cache','budget','retrievalMs','modelMs','integrationMs','volume','eligiblePct','adoptionPct','baselineMeanMinutes','assistedMeanMinutes','reworkPct','reworkMinutes','maintenanceHours','hourlyValue','weeklyCashCost','buildHours','setupCash','avoidableCashPerHour'];
     for(const [id,v] of Object.entries(map(raw,'labState'))){
       if(!labIds.includes(id))continue;requireValue(isMap(v));
       const copy=plainJSON(v);
@@ -91,6 +91,7 @@
         if(enums[key])requireValue(enums[key].includes(value));
         if(bools.includes(key))requireValue(typeof value==='boolean');
         if(numbers.includes(key))requireValue(typeof value==='number'&&Number.isFinite(value)&&value>=0);
+        if(['eligiblePct','adoptionPct','reworkPct'].includes(key))requireValue(value<=100);
         if(key==='query')requireValue(typeof value==='string'&&value.length<=500);
       }
       if(copy.evidence){

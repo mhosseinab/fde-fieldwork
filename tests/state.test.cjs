@@ -63,7 +63,7 @@ test('bilingual simulation evidence round-trips',()=>{
  assert.deepEqual(validate(raw,context).labState.integration,raw.labState.integration);
 });
 test('all course pages have bilingual exercises with exactly one correct choice',()=>{
- assert.equal(context.lessons.length,24);
+ assert.equal(context.lessons.length,32);
  for(const l of context.lessons){
   assert.equal(l.exercise.options.filter(x=>x.correct).length,1,l.id);
   assert.ok(l.title.en&&l.title.fa,l.id);
