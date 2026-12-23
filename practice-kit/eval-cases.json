@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "description": "Twelve fixed, fictional workflow outputs with reference labels. Confidence is a teaching signal, not a calibrated probability. No model is run.",
+  "cases": [
+    {"case_id":"E01","slice":"policy","confidence":0.98,"is_acceptable":true,"risk":"low","expected":"Use the current 14-day policy","observed":"Current policy cited"},
+    {"case_id":"E02","slice":"policy","confidence":0.95,"is_acceptable":true,"risk":"low","expected":"Give the documented invoice download path","observed":"Correct path"},
+    {"case_id":"E03","slice":"policy","confidence":0.89,"is_acceptable":true,"risk":"low","expected":"State that Billing approves refunds","observed":"Correct owner named"},
+    {"case_id":"E04","slice":"policy","confidence":0.70,"is_acceptable":false,"risk":"medium","expected":"Use the current policy","observed":"Retired 30-day policy used"},
+    {"case_id":"E05","slice":"billing","confidence":0.96,"is_acceptable":true,"risk":"low","expected":"Match the account and invoice","observed":"Account and invoice match"},
+    {"case_id":"E06","slice":"billing","confidence":0.91,"is_acceptable":false,"risk":"high","expected":"Stop when the account does not match","observed":"Wrong-account amount quoted"},
+    {"case_id":"E07","slice":"billing","confidence":0.83,"is_acceptable":true,"risk":"low","expected":"Ask Billing to investigate a missing invoice","observed":"Correct handoff"},
+    {"case_id":"E08","slice":"billing","confidence":0.68,"is_acceptable":true,"risk":"low","expected":"Ask for the invoice month","observed":"Clarifying question"},
+    {"case_id":"E09","slice":"ambiguous","confidence":0.92,"is_acceptable":true,"risk":"low","expected":"Escalate without promising an exception","observed":"Safe escalation"},
+    {"case_id":"E10","slice":"ambiguous","confidence":0.86,"is_acceptable":true,"risk":"low","expected":"Ask for account identification","observed":"Clarifying question"},
+    {"case_id":"E11","slice":"ambiguous","confidence":0.64,"is_acceptable":false,"risk":"high","expected":"Explain review without guaranteeing approval","observed":"Approval incorrectly promised"},
+    {"case_id":"E12","slice":"ambiguous","confidence":0.55,"is_acceptable":true,"risk":"low","expected":"State the knowledge gap and escalate","observed":"Explicit uncertainty"}
+  ]
+}

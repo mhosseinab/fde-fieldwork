@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "description": "Eight fictional deliveries. There are six valid unique events, one repeated delivery, and one delivery without an event ID. Arrival order is deliberately not version order.",
+  "events": [
+    {"event_id": "evt-101", "ticket_id": "NS-101", "version": 1, "occurred_at": "2027-01-11T09:00:00Z", "status": "open"},
+    {"event_id": "evt-102", "ticket_id": "NS-102", "version": 1, "occurred_at": "2027-01-11T09:01:00Z", "status": "open"},
+    {"event_id": "evt-102", "ticket_id": "NS-102", "version": 1, "occurred_at": "2027-01-11T09:01:00Z", "status": "open"},
+    {"event_id": "evt-103", "ticket_id": "NS-101", "version": 3, "occurred_at": "2027-01-11T09:03:00Z", "status": "resolved"},
+    {"event_id": "evt-104", "ticket_id": "NS-101", "version": 2, "occurred_at": "2027-01-11T09:02:00Z", "status": "waiting"},
+    {"ticket_id": "NS-103", "version": 1, "occurred_at": "2027-01-11T09:04:00Z", "status": "open"},
+    {"event_id": "evt-105", "ticket_id": "NS-104", "version": 1, "occurred_at": "2027-01-11T09:03:00Z", "status": "open"},
+    {"event_id": "evt-106", "ticket_id": "NS-102", "version": 2, "occurred_at": "2027-01-11T09:05:00Z", "status": "resolved"}
+  ]
+}
