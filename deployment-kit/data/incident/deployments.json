@@ -1,0 +1,40 @@
+[
+  {
+    "at": "2026-11-20T09:50:00Z",
+    "deployment_id": "ui-2026.11.20.1",
+    "component": "review-ui",
+    "change": "Clarified manual-send button label; no retrieval or connector changes",
+    "previous": "ui-2026.11.18.1",
+    "status": "completed"
+  },
+  {
+    "at": "2026-11-20T10:00:00Z",
+    "deployment_id": "connector-2026.11.20.2",
+    "component": "document-connector",
+    "change": "Checkpoint namespace changed from northstar-approved to northstar-approved-v2; empty namespace bootstrap changed from resume_snapshot to tail_latest",
+    "previous": "connector-2026.11.18.3",
+    "configuration": {
+      "checkpoint_namespace": "northstar-approved-v2",
+      "empty_namespace_mode": "tail_latest"
+    },
+    "status": "completed"
+  },
+  {
+    "at": "2026-11-20T10:13:00Z",
+    "deployment_id": "restart-01",
+    "component": "api",
+    "change": "Restarted API processes; index and connector checkpoint unchanged",
+    "status": "completed"
+  },
+  {
+    "at": "2026-11-20T10:20:00Z",
+    "deployment_id": "connector-rollback-01",
+    "component": "document-connector",
+    "change": "Restored verified namespace/resume configuration. Replayed approved document events from persisted cursor c100 through c102 with idempotent upsert. Verified complete snapshot before publishing index generation g42.",
+    "configuration": {
+      "checkpoint_namespace": "northstar-approved",
+      "empty_namespace_mode": "resume_snapshot"
+    },
+    "status": "completed"
+  }
+]

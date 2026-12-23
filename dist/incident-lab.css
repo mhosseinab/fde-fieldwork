@@ -1,0 +1,12 @@
+.incident-lab .incident-evidence-columns { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.incident-lab .incident-record-list { max-height:30rem; overflow:auto; margin:0; }
+.incident-lab [data-record-detail] { min-width:0; border:1px solid var(--line,#e0e7e9); border-radius:10px; padding:1rem; max-height:32rem; overflow:auto; }
+.incident-lab [data-record-detail] h4 { margin:0 0 .75rem; overflow-wrap:anywhere; }
+.incident-lab .lab-code { padding:.85rem; background:var(--surface-2,#f4f7f8); border-radius:8px; font-size:.8rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; }
+.incident-lab .lab-code code { white-space:pre-wrap; }
+.incident-lab textarea { width:100%; min-height:9rem; resize:vertical; font:inherit; line-height:1.65; color:inherit; background:var(--surface,#fff); border:1px solid var(--line,#ccd7db); border-radius:8px; padding:.75rem; }
+.incident-lab .lab-samples { margin-block:1rem; }
+.incident-lab .lab-table button { margin:.15rem; }
+.incident-lab [aria-pressed="true"] { background:var(--accent-soft,#e2f2eb); border-color:var(--accent,#23866a); color:var(--ink,#12392f); }
+.incident-lab :is(button,select,textarea,[tabindex]):focus-visible { outline:3px solid var(--accent,#23866a); outline-offset:3px; }
+@media (max-width:900px) { .incident-lab .incident-evidence-columns { grid-template-columns:minmax(0,1fr); } .incident-lab [data-record-detail] { max-height:24rem; } }

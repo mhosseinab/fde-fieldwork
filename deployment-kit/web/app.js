@@ -1,0 +1,37 @@
+'use strict';
+const $ = id => document.getElementById(id);
+let lang = 'en', selected = null;
+const fa = {
+title:'میز کار استقرار',subtitle:'کل جریان کار را روی رایانهٔ خود اجرا کنید.',
+notice:'داده‌ها ساختگی‌اند و هویت محلی شبیه‌سازی می‌شود. پیش‌نویس‌ها نقل مستقیم از منبع‌اند، نه پاسخ ساخته‌شده با هوش مصنوعی. پیش از تحویل دستی، هر ادعا را بررسی کنید؛ این برنامه پیام ارسال نمی‌کند.',
+questionTitle:'۱. انتخاب پرسش و محدوده',tenant:'سازمان آزمایشی',role:'نقش آزمایشی',query:'پرسش مشتری',method:'روش بازیابی',
+methodHelp:'هر دو روش، منبع مجاز، تأییدشده و فعلی را پیش از رتبه‌بندی انتخاب می‌کنند. امتیاز، احتمال اطمینان نیست.',search:'بازیابی شواهد',draft:'ساخت پیش‌نویس برای بازبینی',
+evidenceTitle:'۲. بررسی شواهد منبع',emptyEvidence:'با اجرای بازیابی، متن دقیق منبع، نسخه و شمارهٔ خطوط را ببینید.',reviewTitle:'۳. بازبینی پیش‌نویس',emptyDraft:'پیش‌نویسی انتخاب نشده است.',reviewer:'نام بازبین (می‌تواند ساختگی باشد)',reason:'دلیل بازبینی و محدودیت‌ها',
+confirmed:'بررسی کردم که متن منبع به همین پرسش پاسخ می‌دهد، مطابق سیاست فعلی است و ادعای خصوصی یا زندهٔ تأییدنشده ندارد.',approve:'تأیید برای تحویل دستی',reject:'رد پیش‌نویس',copy:'کپی متن تأییدشده',
+handoff:'تأیید فقط به‌صورت محلی ثبت می‌شود. ارسال بیرون از این برنامه است. اگر منبع پیش از تأیید تغییر کند یا دسترسی آن لغو شود، API ساخت پیش‌نویس تازه را لازم می‌داند.',
+historyTitle:'۴. سابقهٔ محلی پیش‌نویس‌ها',refresh:'تازه‌سازی',metricsTitle:'۵. مشاهدهٔ اجرای واقعی',
+metricsHelp:'شمارش‌ها و میانگین زمان اجرا از همین پایگاه SQLite می‌آیند. اجرای ارزیابی از تعامل کاربر جداست. این اعداد، SLO محیط واقعی یا منفعت مشتری را ثابت نمی‌کنند.',
+footer:'برای مرحلهٔ بعد، دو ارزیابی بازیابی را طبق README اجرا کنید، شواهد رخداد را بررسی کنید و CSV پایلوت را تحلیل کنید. این وب‌سرور فقط برای تمرین محلی است.'};
+const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e => [e.dataset.i18n,e.textContent]));
+const tr = (en, persian) => lang === 'fa' ? persian : en;
+function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function feedback(message=''){$('feedback').textContent=message;}
+async function request(path,body){const res=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const result=await res.json();if(!res.ok)throw new Error(result.error||result.status||`HTTP ${res.status}`);return result;}
+function scope(){return {tenant:$('tenant').value,role:$('role').value};}
+function payload(){return {...scope(),query:$('query').value,method:$('method').value};}
+function scopeQuery(){return new URLSearchParams(scope()).toString();}
+function renderEvidence(passages){$('evidence').replaceChildren();if(!passages.length){$('evidence').append(node('p',tr('No qualifying passage was retrieved.','هیچ قطعهٔ مناسب بازیابی نشد.')));return;}for(const p of passages){const card=node('div',undefined,'result');card.append(node('strong',p.title),node('p',`${p.doc_id} · v${p.version} · ${p.path}:${p.line_start}–${p.line_end}`,'muted'),node('small',`${tr('Score','امتیاز')}: ${p.score} · ${p.passage_id}`));const pre=node('pre',p.text);pre.dir='auto';card.append(pre);$('evidence').append(card);}}
+function renderDraft(draft){selected=draft;$('confirmed').checked=false;$('reason').value='';$('draftMeta').textContent=`${draft.status} · ${draft.id.slice(0,8)} · ${draft.implementation} · ${tr('source revision','نسخهٔ نمایه')} ${draft.source_revision}`;$('draftText').textContent=draft.text;renderEvidence(draft.retrieved);buttons();}
+function buttons(){$('approve').disabled=!selected||selected.status!=='needs_review'||!$('confirmed').checked;$('reject').disabled=!selected||selected.status!=='needs_review';$('copy').disabled=!selected||selected.status!=='approved';}
+async function history(){const result=await request(`/api/drafts?${scopeQuery()}`);$('history').replaceChildren();if(!result.drafts.length)$('history').append(node('p',tr('No saved drafts for this identity.','برای این هویت پیش‌نویسی ذخیره نشده است.')));for(const draft of result.drafts){const div=node('div',undefined,'result'),button=node('button',`${draft.status} · ${draft.query}`,'secondary');button.type='button';button.addEventListener('click',()=>renderDraft(draft));div.append(button);$('history').append(div);}}
+async function metrics(){const result=await request('/api/metrics');$('metrics').replaceChildren(node('p',`${tr('Recorded operations','عملیات ثبت‌شده')}: ${result.operations_recorded} · ${tr('source revision','نسخهٔ نمایه')}: ${result.source.revision||'—'}`));const wrap=node('div',undefined,'table-wrap'),table=node('table'),head=node('tr');for(const label of [tr('Operation / purpose','عملیات / کاربرد'),tr('Outcome','نتیجه'),tr('Count','تعداد'),tr('Mean ms','میانگین ms')])head.append(node('th',label));const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');for(const group of result.groups){const row=node('tr');for(const value of [`${group.operation} / ${group.purpose}`,group.outcome,group.count,group.mean_latency_ms])row.append(node('td',String(value)));tbody.append(row);}table.append(tbody);wrap.append(table);$('metrics').append(wrap);}
+function action(id,fn){$(id).addEventListener('click',async()=>{feedback();$(id).disabled=true;try{await fn();}catch(error){feedback(error.message);}finally{$(id).disabled=false;buttons();}});}
+action('search',async()=>{const p=payload();const result=await request(`/api/search?${new URLSearchParams({q:p.query,tenant:p.tenant,role:p.role,method:p.method})}`);renderEvidence(result.passages);await metrics();});
+action('draft',async()=>{renderDraft(await request('/api/drafts',payload()));await Promise.all([history(),metrics()]);});
+async function review(decision){if(!$('reviewer').value.trim()||!$('reason').value.trim())throw new Error(tr('Enter a reviewer and a review reason.','نام بازبین و دلیل بازبینی را وارد کنید.'));renderDraft(await request(`/api/drafts/${selected.id}/review`,{...scope(),decision,reviewer:$('reviewer').value,notes:$('reason').value}));await Promise.all([history(),metrics()]);}
+action('approve',()=>review('approve'));action('reject',()=>review('reject'));
+action('copy',async()=>{await navigator.clipboard.writeText(selected.text);feedback(tr('Copied. Send manually only after your final check.','کپی شد. فقط پس از بررسی نهایی، دستی ارسال کنید.'));});
+action('refreshHistory',history);action('refreshMetrics',metrics);$('confirmed').addEventListener('change',buttons);
+for(const id of ['tenant','role'])$(id).addEventListener('change',async()=>{selected=null;$('draftText').textContent='';$('draftMeta').textContent=tr('No draft selected.','پیش‌نویسی انتخاب نشده است.');$('evidence').replaceChildren();buttons();try{await history();}catch(error){feedback(error.message);}});
+$('language').addEventListener('click',()=>{lang=lang==='en'?'fa':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('language').textContent=lang==='fa'?'English':'فارسی';for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=lang==='fa'?fa[el.dataset.i18n]:original.get(el.dataset.i18n);metrics().catch(error=>feedback(error.message));});
+(async()=>{try{const health=await request('/healthz');$('status').textContent=`${health.status} · ${health.implementation} · ${health.mode}`;await Promise.all([history(),metrics()]);}catch(error){feedback(`${error.message} — ${tr('Run python app.py ingest first.','ابتدا python app.py ingest را اجرا کنید.')}`);}})();

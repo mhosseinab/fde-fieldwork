@@ -86,10 +86,15 @@ The lessons contain their own source links. These primary sources support the te
 - All old lesson IDs and exercise option order are retained. The local storage key and backup version remain unchanged. Previously completed lessons stay complete; the larger curriculum changes the percentage denominator.
 - No live model or customer integration is introduced. Learner writing and simulation records remain local to the browser, with existing JSON and Markdown export.
 
-## Remaining limits
+## Remaining limits at the first review
 
 Completion still records practice and self-review, not independently observed job readiness. Existing diagnostic questions sample lesson decisions; the added changing briefs and written comparisons improve transfer practice without pretending to be a validated examination.
 
 The browser labs use fixed or user-entered synthetic data. They do not prove a connector works against a real provider, that an evaluation represents production, or that a team can recover a real deployment. The external capstone still requires running software, permission checks, recovery rehearsal, an authorized user and honest evidence. A peer or customer review remains valuable where the learner cannot independently verify their own reasoning.
 
 This update does not add beginner language tutorials, a full cloud-specific backend starter, live model calls or an automated grader. Those would change the course's prerequisites or operating model and are not necessary to use the added material.
+
+
+## Follow-up lab implementation
+
+The subsequent review identified six execution and feedback gaps. They are addressed in the existing lab experience, documented in [the lab improvements](lab-improvements-2026-12-23.md). That update supersedes the five-lab count and lack of an end-to-end starter above. The distinction between synthetic practice, self/peer judgment, and evidence from a real customer remains.

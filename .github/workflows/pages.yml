@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate course and coding kit
+    name: Validate course and both project kits
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,20 +37,15 @@ jobs:
       - name: Test Python reference exercise
         working-directory: practice-kit
         run: python3 -m unittest -v
-      - name: Verify the downloadable kit matches its source
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-          root = Path('practice-kit')
-          expected = {'northstar-practice-kit/' + p.name: p for p in root.iterdir() if p.is_file()}
-          with ZipFile('dist/downloads/northstar-practice-kit.zip') as archive:
-              assert archive.testzip() is None, 'The practice kit ZIP is corrupt'
-              assert set(archive.namelist()) == set(expected), 'The practice kit file list is out of sync'
-              for name in sorted(expected):
-                  assert archive.read(name) == expected[name].read_bytes(), f'Outdated ZIP file: {name}'
-          print('The downloadable kit matches all source files.')
-          PY
+      - name: Test deployment workflow, incident evidence and pilot analysis
+        working-directory: deployment-kit
+        run: python3 -m unittest -v
+      - name: Confirm unfinished learner code does not pass as the reference
+        run: python3 scripts/check_starter.py
+      - name: Verify the browser uses the shared synthetic fixtures
+        run: python3 scripts/build_lab_data.py --check
+      - name: Verify both downloads match their source
+        run: python3 scripts/package_kits.py --check
 
   deploy:
     name: Publish to GitHub Pages

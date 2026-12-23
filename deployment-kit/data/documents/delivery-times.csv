@@ -1,0 +1,4 @@
+service,region,minimum_business_days,maximum_business_days,tracking,notes
+Standard,Domestic,3,5,Yes,Estimate starts after dispatch
+Express,Domestic,1,2,Yes,Availability confirmed at checkout
+Standard,International,7,12,Yes,Customs delays are excluded

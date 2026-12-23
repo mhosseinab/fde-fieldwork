@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "timeline": [
+    {
+      "at": "2026-11-20T09:55:00Z",
+      "source_id": "returns",
+      "current_approved_version": 1,
+      "policy_days": 7,
+      "index_generation": "g41",
+      "indexed_version": 1,
+      "source_cursor": "c100",
+      "indexed_cursor": "c100"
+    },
+    {
+      "at": "2026-11-20T10:02:00Z",
+      "source_id": "returns",
+      "current_approved_version": 2,
+      "policy_days": 14,
+      "approved_by": "Support operations policy owner",
+      "source_cursor": "c101",
+      "index_generation": "g41",
+      "indexed_version": 1,
+      "indexed_cursor": "c100"
+    },
+    {
+      "at": "2026-11-20T10:03:00Z",
+      "source_id": "returns-fa",
+      "current_approved_version": 2,
+      "policy_days": 14,
+      "approved_by": "Support operations policy owner",
+      "source_cursor": "c102",
+      "index_generation": "g41",
+      "indexed_version": 1,
+      "indexed_cursor": "c100"
+    },
+    {
+      "at": "2026-11-20T10:21:30Z",
+      "source_id": "returns",
+      "current_approved_version": 2,
+      "policy_days": 14,
+      "source_cursor": "c102",
+      "index_generation": "g42",
+      "indexed_version": 2,
+      "indexed_cursor": "c102"
+    },
+    {
+      "at": "2026-11-20T10:21:30Z",
+      "source_id": "returns-fa",
+      "current_approved_version": 2,
+      "policy_days": 14,
+      "source_cursor": "c102",
+      "index_generation": "g42",
+      "indexed_version": 2,
+      "indexed_cursor": "c102"
+    }
+  ],
+  "snapshots": [
+    {
+      "source_id": "returns",
+      "version": 1,
+      "status_at_incident": "retired",
+      "text": "An unopened item can be returned within 7 calendar days after delivery. A receipt is required."
+    },
+    {
+      "source_id": "returns",
+      "version": 2,
+      "status_at_incident": "approved",
+      "text": "An unopened item can be returned within 14 calendar days after delivery. The customer needs a receipt or order confirmation."
+    }
+  ],
+  "notes": [
+    "The incident timing is a separate synthetic rehearsal; it does not reuse the documents manifest approval timestamps.",
+    "A durable connector cursor says where it has scanned; the published index cursor says what users can actually retrieve. Both must be checked."
+  ]
+}

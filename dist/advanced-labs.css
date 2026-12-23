@@ -1,0 +1,13 @@
+.pilot-bars { padding:18px 22px; background:var(--surface-2); border-radius:12px; margin:22px 0; }
+.pilot-bars > div { display:grid; grid-template-columns:65px minmax(0,1fr) 55px; gap:14px; align-items:center; margin:16px 0; }
+.pilot-bars i { display:block; height:23px; background:var(--teal); border-radius:5px; }
+.pilot-bars > div:last-child i { opacity:.65; }
+.pilot-bars span,.pilot-bars b { font-size:.85rem; }
+.pilot-raw { max-height:330px; overflow:auto; white-space:pre; text-align:left; font-size:.82rem; padding:16px; background:var(--surface-2); border-radius:10px; }
+.fde-lab .lab-table small.lab-caption { display:block; max-width:280px; overflow-wrap:anywhere; }
+#lab-review-mount { margin-top:26px; }
+.advanced-lab-banner { padding:20px; margin-bottom:22px; }
+.advanced-lab-banner p { margin:8px 0; }
+.lab-controls select,.lab-controls input,.lab-controls textarea { max-width:100%; min-width:0; }
+.fde-lab pre { max-width:100%; }
+@media(max-width:600px){.pilot-bars {padding:10px 12px}.pilot-bars > div {grid-template-columns:48px minmax(0,1fr) 42px;gap:8px;}}

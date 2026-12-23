@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "description": "A separate illustrative before/after sample, not the canonical 600-ticket weekly Northstar queue or a real pilot.",
+  "unit": "One ticket. Review and extra rework minutes are recorded separately and added exactly once.",
+  "business_calendar": {
+    "timezone": "UTC",
+    "weekdays": "Monday–Friday",
+    "opens": "09:00",
+    "closes": "17:00",
+    "holidays": [],
+    "note": "Synthetic November sample; elapsed timestamps permit validation against this explicitly chosen calendar."
+  },
+  "strata": [
+    "category",
+    "channel",
+    "shift",
+    "staffing_cohort"
+  ],
+  "standardization": "Freeze category/channel/shift/cohort weights to the valid before-period common-stratum distribution. Exclude strata with no counterpart; report exclusions, not silent imputation.",
+  "periods": {
+    "before": "2026-11-02 through 2026-11-06",
+    "after": "2026-11-16 through 2026-11-20"
+  },
+  "cautions": [
+    "The same two trained agents serve the comparable day/email FAQ groups. Other staff/shift observations lack comparable counterparts.",
+    "No random assignment, confidence interval or causal estimate is claimed. Work mix and other unmeasured differences may remain.",
+    "This sample does not establish a weekly saving, cash return or Northstar-wide target attainment.",
+    "A small nonrandom sample can show a descriptive difference without proving its cause."
+  ]
+}

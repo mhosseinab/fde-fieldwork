@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const {defaults, validate} = require('../dist/state.js');
 const valueLab = require('../dist/value-lab.js');
 const fixture = {window: {}};
-for (const name of ['course', 'extras', 'labs', 'value-lab']) {
+for (const name of ['course', 'extras', 'lab-data', 'labs', 'value-lab', 'workflow-labs', 'pilot-lab', 'deployment-lab', 'incident-lab', 'lab-review']) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../dist/' + name + '.js'), 'utf8'), fixture);
 }
 const course = JSON.parse(JSON.stringify(fixture.window.FDE_COURSE));
@@ -81,8 +81,8 @@ test('old completed work remains complete after the curriculum grows', () => {
   assert.deepEqual(validate(raw, {lessons, extras}), raw);
 });
 
-test('the fifth lab is registered and its saved result survives restore', () => {
-  assert.deepEqual(Array.from(fixture.window.FDELabs.catalog, l => l.id), ['integration', 'retrieval', 'evaluation', 'economics', 'value']);
+test('all seven labs are registered and prior saved results survive restore', () => {
+  assert.deepEqual(Array.from(fixture.window.FDELabs.catalog, l => l.id), ['integration', 'retrieval', 'evaluation', 'economics', 'value', 'deployment', 'incident']);
   const raw = defaults();
   raw.labsDone.value = true;
   raw.labState.value = {...valueLab.defaults, ran: true, evidence: {

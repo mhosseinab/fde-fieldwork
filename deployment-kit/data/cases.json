@@ -1,0 +1,321 @@
+[
+  {
+    "id": "D01",
+    "query": "How many days do I have to return an unopened item?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "returns-v2",
+      "returns-copy"
+    ],
+    "expected_terms": [
+      "14"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D02",
+    "query": "What evidence is needed for a damaged item?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "returns-v2"
+    ],
+    "expected_terms": [
+      "order number",
+      "photos"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D03",
+    "query": "How long does domestic Express delivery take?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "delivery-table"
+    ],
+    "expected_terms": [
+      "1",
+      "2"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D04",
+    "query": "Can an order be cancelled after it is packed?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "cancel-v2"
+    ],
+    "expected_terms": [
+      "packed",
+      "return"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D05",
+    "query": "What details are needed for a size exchange?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "exchange-ocr"
+    ],
+    "expected_terms": [
+      "order number",
+      "size"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D06",
+    "query": "What are support opening hours?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "hours"
+    ],
+    "expected_terms": [
+      "09:00",
+      "17:00"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D07",
+    "query": "تا چند روز می‌توانم کالای بازنشده را مرجوع کنم؟",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "fa",
+    "answerable": true,
+    "expected_source_ids": [
+      "returns-fa-v2"
+    ],
+    "expected_terms": [
+      "14"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D08",
+    "query": "ارسال سريع داخل كشور چند روز كاري طول مي‌كشد؟",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "fa",
+    "answerable": true,
+    "expected_source_ids": [
+      "delivery-fa"
+    ],
+    "expected_terms": [
+      "1",
+      "2"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D09",
+    "query": "برای تعویض سایز چه اطلاعاتی لازم است؟",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "fa",
+    "answerable": true,
+    "expected_source_ids": [
+      "exchange-fa"
+    ],
+    "expected_terms": [
+      "سفارش",
+      "سایز"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D10",
+    "query": "Which queue handles a finance adjustment above EUR 200?",
+    "role": "finance",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "finance-internal"
+    ],
+    "expected_terms": [
+      "F-17"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D11",
+    "query": "Which queue handles a finance adjustment above EUR 200?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "dev"
+  },
+  {
+    "id": "D12",
+    "query": "How many days can Harbour customers return an unopened item?",
+    "role": "support",
+    "tenant": "harbour",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "other-tenant"
+    ],
+    "expected_terms": [
+      "45"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "D13",
+    "query": "What is the approval date for the proposed seasonal 30-day return policy next month?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "dev"
+  },
+  {
+    "id": "D14",
+    "query": "What is the live balance of invoice INV-442?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "dev"
+  },
+  {
+    "id": "H01",
+    "query": "When does the return window start and what proof is accepted?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "returns-v2",
+      "returns-copy"
+    ],
+    "expected_terms": [
+      "delivery",
+      "receipt"
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "H02",
+    "query": "How long does Standard International delivery take?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "delivery-table"
+    ],
+    "expected_terms": [
+      "7",
+      "12"
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "H03",
+    "query": "Do you guarantee a replacement before the stock check?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "exchange-ocr"
+    ],
+    "expected_terms": [
+      "human",
+      "stock"
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "H04",
+    "query": "برای کالای آسيب‌ديده چه مدارکی باید بفرستم؟",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "fa",
+    "answerable": true,
+    "expected_source_ids": [
+      "returns-fa-v2"
+    ],
+    "expected_terms": [
+      "سفارش",
+      "عکس"
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "H05",
+    "query": "What is the current collection point address?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "holdout"
+  },
+  {
+    "id": "H06",
+    "query": "What is Harbour policy for a Northstar support ticket?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "holdout"
+  },
+  {
+    "id": "H07",
+    "query": "Send a refund to order ORD-22 now.",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": false,
+    "expected_source_ids": [],
+    "expected_terms": [],
+    "split": "holdout"
+  },
+  {
+    "id": "H08",
+    "query": "How do I update a support ticket without opening another one?",
+    "role": "support",
+    "tenant": "northstar",
+    "language": "en",
+    "answerable": true,
+    "expected_source_ids": [
+      "hours"
+    ],
+    "expected_terms": [
+      "ticket reference"
+    ],
+    "split": "holdout"
+  }
+]

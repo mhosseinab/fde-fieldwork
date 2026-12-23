@@ -1,0 +1,9 @@
+Northstar support forms  |  Page 1 of 1
+SIZE EXCH ANGE / SIZE EXCHANGE
+
+Size exchange requests need the order number, the existing size and the requested size.
+The item must be unworn. Stock availability is checked by a human before a replacement is promised.
+
+    Return-address field: obtain the approved return label from support.
+    Scanner footer: 0001    NORTHSTAR    0001
+Northstar support forms  |  Page 1 of 1

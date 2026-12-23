@@ -1,0 +1,84 @@
+{
+  "synthetic": true,
+  "scenario": "Northstar customer pilot readiness decision",
+  "requested_deadline_working_days": 5,
+  "scope": {
+    "cohort": "Two trained support agents",
+    "input": "Eligible FAQ questions over approved sources only",
+    "output": "Cited draft, human review, manual sending",
+    "excluded": [
+      "Live billing lookups",
+      "Billing writes",
+      "Automatic sending",
+      "Refund execution",
+      "Unapproved model-provider endpoint"
+    ]
+  },
+  "owners": {
+    "customer_support": "Maya",
+    "customer_it_access": "Leon",
+    "billing": "Sara",
+    "sponsor": "Omar",
+    "identity_review": "Identity team",
+    "egress_review": "Network owner",
+    "privacy_location_review": "Data protection owner",
+    "runtime_and_recovery": "Platform owner"
+  },
+  "constraints": [
+    {
+      "id": "identity",
+      "requirement": "Customer users must use the existing company SSO through the approved identity gateway; users must retain their customer roles. No shared login or browser-embedded credential.",
+      "status": "pending",
+      "review_owner": "Identity team",
+      "evidence_needed": "Approved group-to-role mapping, denial behaviour, session and offboarding checks."
+    },
+    {
+      "id": "workload_identity",
+      "requirement": "Connector runs as a scoped read-only workload identity. Billing permissions are absent. Local mock identity in this kit is not a substitute.",
+      "status": "pending",
+      "review_owner": "Leon",
+      "evidence_needed": "Issued service identity and permission inventory limited to approved document collection."
+    },
+    {
+      "id": "runtime",
+      "requirement": "Customer pilot must run on the approved EU container runtime; the GitHub Pages course can host only static learning content.",
+      "status": "pending",
+      "review_owner": "Platform owner",
+      "evidence_needed": "Named runtime/account, deployment and rollback owner, readiness and recovery checks, resource limits."
+    },
+    {
+      "id": "egress",
+      "requirement": "Outbound traffic is default-deny. Each source and service endpoint needs an explicit allowlist entry. No live model-provider endpoint has been approved.",
+      "status": "pending",
+      "review_owner": "Network owner",
+      "evidence_needed": "Approved host list and reviewed network path for required sources; absence of unnecessary outbound calls."
+    },
+    {
+      "id": "data_location",
+      "requirement": "Approved source copies, indexes, logs and backups remain in approved EU storage. Log only the minimum fields needed; define retention and deletion propagation.",
+      "status": "pending",
+      "review_owner": "Data protection owner",
+      "evidence_needed": "Data inventory, regions of primary storage and backups, retention schedule and access/deletion ownership."
+    },
+    {
+      "id": "pilot_review",
+      "requirement": "Maya agrees eligible FAQs, baseline, success/stop rules and two trained users. Omar resolves timeline or scope changes.",
+      "status": "pending",
+      "review_owner": "Maya",
+      "evidence_needed": "Written scope, comparable baseline, review workflow, training/teach-back and pause conditions."
+    },
+    {
+      "id": "handover",
+      "requirement": "An operator must run deployment, recovery and a new evaluation without the builder.",
+      "status": "pending",
+      "review_owner": "Platform owner",
+      "evidence_needed": "Named operator, reverse demo, alerts/runbook and source-change owner."
+    }
+  ],
+  "decisions": {
+    "allowed_now": "Run this kit locally with supplied synthetic data and prepare the deployment plan.",
+    "not_yet_authorised": "Use real customer documents, accounts, SSO credentials, billing data or an external model endpoint.",
+    "negotiation": "Offer a synthetic demo in the requested five working days, with a customer pilot date conditional on named reviews and access. Preserve FAQ-only/manual-send scope. Record owners and dates, do not claim approval from a working demo."
+  },
+  "note": "These are exercise constraints, not a statement of an actual organisation approval or a legal compliance determination."
+}

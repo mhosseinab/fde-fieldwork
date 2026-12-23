@@ -1,5 +1,5 @@
 window.FDE_COURSE = {
-  "version": "1.1",
+  "version": "1.2",
   "reviewed": "2026-12-23",
   "optionOrderVersion": 1,
   "modules": [

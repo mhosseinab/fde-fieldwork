@@ -1,0 +1,227 @@
+[
+  {
+    "doc_id": "returns-v1",
+    "source_id": "returns",
+    "path": "documents/returns-v1.md",
+    "title": "Returns policy — superseded export",
+    "version": 1,
+    "status": "retired",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-09-01T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "returns-v2",
+    "source_id": "returns",
+    "path": "documents/returns-v2.md",
+    "title": "Current returns and damaged-item policy",
+    "version": 2,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "returns-copy",
+    "source_id": "returns-copy",
+    "path": "documents/returns-email-copy.txt",
+    "title": "Duplicate copy of the current return paragraph",
+    "version": 2,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "returns-draft",
+    "source_id": "returns",
+    "path": "documents/returns-proposal.md",
+    "title": "Unapproved seasonal returns proposal",
+    "version": 3,
+    "status": "draft",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-18T12:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "delivery-table",
+    "source_id": "delivery-table",
+    "path": "documents/delivery-times.csv",
+    "title": "Delivery service table",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "cancel-v2",
+    "source_id": "cancellation",
+    "path": "documents/cancellation.md",
+    "title": "Cancellation status boundaries",
+    "version": 2,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "exchange-ocr",
+    "source_id": "exchange-ocr",
+    "path": "documents/exchange-extracted.txt",
+    "title": "Size exchange form — extracted text",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "hours",
+    "source_id": "hours",
+    "path": "documents/support-hours.md",
+    "title": "Support operating hours and follow-up",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "billing-routing",
+    "source_id": "billing-routing",
+    "path": "documents/billing-routing.md",
+    "title": "Billing questions — routing only",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "finance-internal",
+    "source_id": "finance-internal",
+    "path": "documents/finance-review.md",
+    "title": "Finance-only adjustment procedure",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "finance"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "other-tenant",
+    "source_id": "other-tenant",
+    "path": "documents/harbour-returns.md",
+    "title": "Harbour tenant policy",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "harbour",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "returns-fa-v2",
+    "source_id": "returns-fa",
+    "path": "documents/returns-fa.md",
+    "title": "سیاست فعلی مرجوعی",
+    "version": 2,
+    "status": "approved",
+    "language": "fa",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "delivery-fa",
+    "source_id": "delivery-fa",
+    "path": "documents/delivery-fa.txt",
+    "title": "زمان ارسال سفارش",
+    "version": 1,
+    "status": "approved",
+    "language": "fa",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "exchange-fa",
+    "source_id": "exchange-fa",
+    "path": "documents/exchange-fa.md",
+    "title": "راهنمای تعویض سایز",
+    "version": 1,
+    "status": "approved",
+    "language": "fa",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-10T09:00:00Z",
+    "current": true
+  },
+  {
+    "doc_id": "revoked",
+    "source_id": "revoked",
+    "path": "documents/collection-point.md",
+    "title": "Withdrawn collection-point directions",
+    "version": 1,
+    "status": "approved",
+    "language": "en",
+    "tenant": "northstar",
+    "allowed_roles": [
+      "support"
+    ],
+    "updated_at": "2026-11-12T08:00:00Z",
+    "current": false
+  }
+]

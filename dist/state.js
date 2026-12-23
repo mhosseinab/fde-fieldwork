@@ -38,7 +38,7 @@
   function validate(raw, context) {
     requireValue(isMap(raw) && raw.version === 1);
     const s = defaults(), lessonMap = Object.fromEntries(context.lessons.map(l => [l.id,l]));
-    const extras = context.extras, labIds = ['integration','retrieval','evaluation','economics','value'];
+    const extras = context.extras, labIds = ['integration','retrieval','evaluation','economics','value','deployment','incident'];
     const stringMaps = ['practice'];
     for (const k of stringMaps) for (const [id,v] of Object.entries(map(raw,k))) {
       if (!lessonMap[id]) continue;
@@ -98,6 +98,18 @@
         const e=copy.evidence;
         requireValue(isMap(e)&&e.kind==='simulation'&&e.lab===id&&typeof e.recordedAt==='string'&&Number.isFinite(Date.parse(e.recordedAt))&&isMap(e.configuration)&&isMap(e.result));
         requireValue(typeof e.summary==='string'||(isMap(e.summary)&&typeof e.summary.en==='string'&&typeof e.summary.fa==='string'));
+      }
+      if(copy.review!==undefined){
+        const r=copy.review;requireValue(isMap(r));
+        for(const key of ['prediction','reasoning','transfer','reviewer'])if(r[key]!==undefined)requireValue(text(r[key])&&r[key].length<=(key==='reviewer'?200:10000));
+        if(r.reviewMode!==undefined)requireValue(['self','peer'].includes(r.reviewMode));
+        if(r.revealed!==undefined)requireValue(typeof r.revealed==='boolean');
+        for(const key of ['reviewedAt','evidenceRecordedAt'])if(r[key]!==undefined&&r[key]!==null)requireValue(typeof r[key]==='string'&&r[key].length<64&&Number.isFinite(Date.parse(r[key])));
+        if(r.ratings!==undefined){
+          requireValue(isMap(r.ratings));
+          for(const rating of Object.values(r.ratings))requireValue(isMap(rating)&&['','weak','adequate','strong'].includes(rating.level)&&text(rating.evidence)&&rating.evidence.length<=5000);
+        }
+        if(r.reviewedAt&&r.evidenceRecordedAt!==copy.evidence?.recordedAt)r.reviewedAt=null;
       }
       s.labState[id]=copy;
     }

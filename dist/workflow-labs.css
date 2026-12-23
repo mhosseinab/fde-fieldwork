@@ -1,0 +1,20 @@
+.workflow-tabs { padding-block: .4rem 1rem; }
+.workflow-tabs [aria-pressed="true"] { background: #0f766e; color: #fff; border-color: #0f766e; }
+.workflow-lab .lab-field { margin-block: .8rem; }
+.workflow-lab textarea { width: 100%; max-width: 100%; resize: vertical; border: 1px solid #cbd6da; background: #fff; border-radius: 9px; color: #172a3a; padding: .8rem; font: inherit; line-height: 1.65; }
+.workflow-lab .lab-toggle { display: flex; align-items: flex-start; gap: .6rem; padding-block: .8rem; font-size: .9rem; }
+.workflow-lab .lab-toggle input { flex: 0 0 auto; margin-block-start: .3rem; accent-color: #0f766e; }
+.workflow-lab .lab-doc { border: 1px solid #d5e0df; border-radius: 10px; padding: 1rem; margin-block: .8rem; min-width: 0; }
+.workflow-lab .lab-doc small { display: block; overflow-wrap: anywhere; }
+.workflow-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.7 ui-monospace, monospace; background: #f3f7f5; color: #203b3a; border-radius: 8px; padding: 1rem; max-height: 340px; overflow: auto; }
+.workflow-source, .workflow-case { margin-block: .8rem; border: 1px solid #d6dfdd; border-radius: 9px; padding: .8rem 1rem; min-width: 0; }
+.workflow-lab summary { cursor: pointer; font-weight: 650; line-height: 1.7; overflow-wrap: anywhere; }
+.workflow-case[open] { background: #f7faf8; }
+.workflow-lab .lab-metric { min-width: 0; }
+.workflow-lab .lab-metric small { overflow-wrap: anywhere; }
+.workflow-lab .lab-action { flex-wrap: wrap; }
+.workflow-lab textarea:focus-visible, .workflow-lab summary:focus-visible { outline: 3px solid #cba64e; outline-offset: 3px; }
+body[data-theme="dark"] .workflow-lab textarea, body[data-theme="dark"] .workflow-pre { color: var(--ink,#e6edf2); background: var(--surface-2,#1d3039); border-color: var(--line,#334650); }
+body[data-theme="dark"] .workflow-source, body[data-theme="dark"] .workflow-case, body[data-theme="dark"] .workflow-lab .lab-doc { border-color: var(--line,#334650); }
+body[data-theme="dark"] .workflow-case[open] { background: var(--surface-2,#1d3039); }
+@media(max-width:600px) { .workflow-source,.workflow-case { padding: .7rem; } .workflow-pre { padding: .7rem; font-size: .78rem; } .workflow-lab .lab-action button { width: 100%; } }
