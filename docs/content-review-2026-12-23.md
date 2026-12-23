@@ -74,14 +74,15 @@ The lessons contain their own source links. These primary sources support the te
 - [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): task-specific cases, human comparison and grader limitations.
 - [Google SRE: implementing SLOs](https://sre.google/workbook/implementing-slos/) and [handling overload](https://sre.google/sre-book/handling-overload/): user-visible indicators, decision policies and bounded work.
 - [AWS: timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html): failure budgets and tested recovery.
-- [Microsoft: anti-corruption layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer) and [asynchronous request-reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply): bounded translation and visible background-work contracts.
+- [Microsoft: anti-corruption layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer) and [asynchronous request-reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply): bounded translation and visible background-work contracts.
 - [AWS: transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html): coordinating durable state with separately delivered work.
 
 ## Validation and compatibility
 
 - 27 JavaScript tests cover course structure, bilingual field presence, unique and stable lesson IDs, code/table shape, template persistence, old-backup restoration, lab registration and value-model arithmetic/edge cases.
 - 21 existing Python contract tests cover the reference exercise. The downloadable nine-file ZIP must still match its source exactly.
-- Syntax checks cover every shipped JavaScript file. GitHub Pages deployment depends on the validation job.
+- Syntax checks cover every shipped JavaScript file. The GitHub Actions validation and Pages deployment both passed.
+- Live browser checks confirmed the expanded path, keyboard-accessible worked responses, design-contract table, typed code example, both value presets, invalid-input handling, new notebook fields and changing-brief controls. English and Persian/RTL views were checked; no console errors were observed in the tested flows.
 - All old lesson IDs and exercise option order are retained. The local storage key and backup version remain unchanged. Previously completed lessons stay complete; the larger curriculum changes the percentage denominator.
 - No live model or customer integration is introduced. Learner writing and simulation records remain local to the browser, with existing JSON and Markdown export.
 
